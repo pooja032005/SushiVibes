@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sushi Vibes | The Essence of Japan</title>
+
+    <meta name="description"
+          content="Discover authentic Japanese flavours and a premium dining experience at SushiVibes.">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+     
+
+    <script src="config.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="reservationSettings.js" defer></script>
+    <script src="app.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ==============================
+         NAVIGATION
+    ============================== -->
+
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            SUSHI<span>VIBES.</span>
+        </a>
+
+        <nav>
+
+            <a href="#home">Home</a>
+
+            <a href="#menu">Menu</a>
+
+            <a href="#about">About</a>
+
+        </nav>
+
+        <a href="#reservation" class="book-btn">
+            Book a Table ↗
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- ==============================
+             CINEMATIC HERO SECTION
+        ============================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-glow"></div>
+
+            <p class="hero-tag">
+                THE ESSENCE OF JAPAN
+            </p>
+
+            <h1 class="background-title" id="theme-title">
+                SALMON
+            </h1>
+
+            <!-- Floating Food Plates -->
+
+            <div class="food-stage" id="food-stage">
+
+                <div class="plate plate-left">
+
+                    <img id="food-left"
+                         src="assets/images/salmon-left.png"
+                         alt="Japanese sushi selection">
+
+                </div>
+
+                <div class="plate plate-center">
+
+                    <img id="food-center"
+                         src="assets/images/salmon.png"
+                         alt="Signature sushi platter">
+
+                </div>
+
+                <div class="plate plate-right">
+
+                    <img id="food-right"
+                         src="assets/images/salmon-right.png"
+                         alt="Japanese sushi rolls">
+
+                </div>
+
+            </div>
+
+            <!-- Floating Ingredients -->
+
+            <div class="ingredients" aria-hidden="true">
+
+                <img class="ingredient ingredient-1"
+                     src="assets/ingredients/chilli.png"
+                     alt="">
+
+                <img class="ingredient ingredient-2"
+                     src="assets/ingredients/lime.png"
+                     alt="">
+
+                <img class="ingredient ingredient-3"
+                     src="assets/ingredients/avocado.png"
+                     alt="">
+
+            </div>
+
+            <!-- Bottom Information -->
+
+            <div class="hero-bottom">
+
+                <div class="hero-info">
+
+                    <p class="slide-number" id="slide-number">
+                        01 / 06 — SIGNATURE COLLECTION
+                    </p>
+
+                    <h2 id="dish-name">
+                        Fresh. Bold. Unforgettable.
+                    </h2>
+
+                    <p id="dish-description">
+                        Discover the art of authentic
+                        Japanese flavours.
+                    </p>
+
+                    <a href="#menu" class="explore-btn">
+                        Explore Menu ↗
+                    </a>
+
+                </div>
+
+                <!-- Slider Controls -->
+
+                <div class="slider-controls">
+
+                    <button id="prev-btn"
+                            type="button"
+                            aria-label="Previous dish">
+                        ←
+                    </button>
+
+                    <span id="slide-count">
+                        01 / 06
+                    </span>
+
+                    <button id="next-btn"
+                            type="button"
+                            aria-label="Next dish">
+                        →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             RESTAURANT MENU SECTION
+        ============================== -->
+
+        <section class="menu-section" id="menu">
+
+            <div class="menu-heading">
+
+                <span class="menu-eyebrow">
+                    CRAFTED WITH PASSION
+                </span>
+
+                <h2>Taste of Japan.</h2>
+
+                <p>
+                    Discover our handcrafted Japanese delicacies,
+                    prepared with fresh ingredients and
+                    authentic flavours.
+                </p>
+
+            </div>
+
+            <!-- Category Filters -->
+
+            <div class="menu-filters">
+
+                <button type="button"
+                        class="filter-btn active"
+                        data-category="All">
+                    All
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Sushi Rolls">
+                    Sushi Rolls
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Nigiri">
+                    Nigiri
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Sashimi">
+                    Sashimi
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Vegetarian">
+                    Vegetarian
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Platters">
+                    Platters
+                </button>
+
+            </div>
+
+            <!-- Dynamic Menu Cards -->
+
+            <div class="menu-grid" id="menuGrid"></div>
+
+        </section>
+
+
+        <!-- ==============================
+             ABOUT US SECTION
+        ============================== -->
+
+        <section class="about-section" id="about">
+
+            <div class="about-container reveal">
+
+                <div class="about-image">
+
+                    <img src="assets/backgrounds/restaurant-interior.png"
+                         alt="SushiVibes restaurant interior"
+                         loading="lazy">
+
+                    <span class="about-image-label">
+                        THE SUSHIVIBES EXPERIENCE
+                    </span>
+
+                </div>
+
+                <div class="about-content">
+
+                    <span class="about-eyebrow">
+                        OUR STORY
+                    </span>
+
+                    <h2>
+                        More than sushi.<br>
+                        <em>A Japanese experience.</em>
+                    </h2>
+
+                    <p>
+                        At SushiVibes, every dish tells a story.
+                        Inspired by the timeless traditions of Japan,
+                        we bring together authentic flavours,
+                        fresh ingredients and modern creativity.
+                    </p>
+
+                    <p>
+                        From the first bite to the final moment,
+                        we invite you to experience the art of
+                        Japanese dining.
+                    </p>
+
+                    <a href="#reservation" class="about-btn">
+                        Book a Table ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Restaurant Highlights -->
+
+            <div class="experience-grid reveal">
+
+                <div class="experience-item">
+
+                    <span>01</span>
+
+                    <h3>Fresh Ingredients</h3>
+
+                    <p>
+                        Carefully selected ingredients in every dish.
+                    </p>
+
+                </div>
+
+                <div class="experience-item">
+
+                    <span>02</span>
+
+                    <h3>Authentic Flavours</h3>
+
+                    <p>
+                        Inspired by traditional Japanese cuisine.
+                    </p>
+
+                </div>
+
+                <div class="experience-item">
+
+                    <span>03</span>
+
+                    <h3>Artful Presentation</h3>
+
+                    <p>
+                        Every plate crafted with passion and precision.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Chef Experience -->
+
+            <div class="chef-container reveal">
+
+                <div class="about-content">
+
+                    <span class="about-eyebrow">
+                        THE ART OF SUSHI
+                    </span>
+
+                    <h2>
+                        Crafted with<br>
+                        <em>passion.</em>
+                    </h2>
+
+                    <p>
+                        Precision, patience and creativity come
+                        together in our kitchen. Every roll,
+                        every slice and every detail celebrates
+                        the beauty of Japanese culinary artistry.
+                    </p>
+
+                    <a href="#menu" class="about-btn">
+                        Discover Our Menu ↗
+                    </a>
+
+                </div>
+
+                <div class="about-image chef-image">
+
+                    <img src="assets/backgrounds/sushi-chef.png"
+                         alt="Chef preparing handcrafted sushi"
+                         loading="lazy">
+
+                    <span class="about-image-label">
+                        PRECISION IN EVERY DETAIL
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             TABLE RESERVATION SECTION
+             PHASE 8
+        ============================== -->
+
+        <section class="reservation-section" id="reservation">
+
+            <div class="reservation-container reveal">
+
+                <div class="reservation-heading">
+
+                    <span class="reservation-eyebrow">
+                        YOUR TABLE AWAITS
+                    </span>
+
+                    <h2>
+                        An unforgettable<br>
+                        <em>evening.</em>
+                    </h2>
+
+                    <p>
+                        Reserve your table and experience
+                        the authentic flavours of Japan
+                        in an unforgettable atmosphere.
+                    </p>
+
+                </div>
+
+                <!-- Reservation Form -->
+
+                <form id="reservationForm"
+                      class="reservation-form">
+
+                    <div id="bookingNotice"
+                        class="booking-notice"
+                        role="status">
+
+                        Loading restaurant booking preferences...
+
+                    </div>  
+                    <div class="form-grid">
+
+                        <!-- Full Name -->
+
+                        <div class="form-group">
+
+                            <label for="fullName">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your name"
+                            autocomplete="name"
+                            maxlength="15"
+                            pattern="[A-Za-z]+( [A-Za-z]+)*"
+                            title="Only alphabets and spaces are allowed. Maximum 15 characters."
+                            required>
+
+                        </div>
+
+                        <!-- Email -->
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                maxlength="100"
+                                required>
+
+                        </div>
+
+                        <!-- Phone Number -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter 10-digit mobile number"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                minlength="10"
+                                maxlength="10"
+                                pattern="[0-9]{10}"
+                                title="Enter exactly 10 digits"
+                                required>
+
+                        </div>
+
+                        <!-- Number of Guests -->
+
+                        <div class="form-group">
+
+                            <label for="guests">
+                                Number of Guests
+                            </label>
+
+                            <select id="guests"
+                                    name="guests"
+                                    required>
+
+                                <option value="">
+                                    Select guests
+                                </option>
+
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5 Guests</option>
+                                <option value="6">6 Guests</option>
+                                <option value="7">7 Guests</option>
+                                <option value="8">8 Guests</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Reservation Date -->
+
+                        <div class="form-group">
+
+                            <label for="reservationDate">
+                                Reservation Date
+                            </label>
+
+                            <input type="date"
+                                   id="reservationDate"
+                                   name="reservationDate"
+                                   required>
+
+                        </div>
+
+                        <!-- Reservation Time -->
+
+                        <div class="form-group">
+
+                            <label for="reservationTime">
+                                Preferred Time
+                            </label>
+
+                            <select id="reservationTime"
+                                    name="reservationTime"
+                                    required>
+
+                                <option value="">
+                                    Select time
+                                </option>
+
+                                <option value="12:00">12:00 PM</option>
+                                <option value="12:30">12:30 PM</option>
+                                <option value="13:00">01:00 PM</option>
+                                <option value="13:30">01:30 PM</option>
+                                <option value="14:00">02:00 PM</option>
+
+                                <option value="18:00">06:00 PM</option>
+                                <option value="18:30">06:30 PM</option>
+                                <option value="19:00">07:00 PM</option>
+                                <option value="19:30">07:30 PM</option>
+                                <option value="20:00">08:00 PM</option>
+                                <option value="20:30">08:30 PM</option>
+                                <option value="21:00">09:00 PM</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Special Requests -->
+
+                    <div class="form-group full-width">
+
+                        <label for="specialRequests">
+                            Special Requests (Optional)
+                        </label>
+
+                        <textarea id="specialRequests"
+                                name="specialRequests"
+                                rows="4"
+                                maxlength="200"
+                                placeholder="Birthday, anniversary, dietary preferences..."></textarea>
+
+                        <small id="requestCounter" class="character-counter">
+                            0 / 200 characters
+                        </small>
+
+                    </div>
+
+                    <!-- Reservation Button -->
+
+                    <button type="submit"
+                            class="reservation-btn"
+                            id="reservationSubmit"
+                            disabled>
+
+                        Reserve Your Table ↗
+
+                    </button>
+
+                    <!-- Reservation Feedback -->
+
+                    <p id="reservationMessage"
+                       class="reservation-message"
+                       role="status"
+                       aria-live="polite">
+
+                        Online reservations are coming soon.
+
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==============================
+         WEBSITE FOOTER
+    ============================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="#home" class="logo">
+                    SUSHI<span>VIBES.</span>
+                </a>
+
+                <p>
+                    The essence of Japan.<br>
+                    Crafted with passion.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="#home">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#about">About Us</a>
+                <a href="#reservation">Reservations</a>
+
+            </div>
+
+            <div class="footer-hours">
+
+                <h3>Opening Hours</h3>
+
+                <p>Monday – Sunday</p>
+                <p>Lunch: 12 PM – 3 PM</p>
+                <p>Dinner: 6 PM – 10 PM</p>
+
+            </div>
+
+            <div class="footer-links footer-legal">
+                <h3>Legal &amp; Policies</h3>
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="cancellation.html">Reservation &amp; Cancellation Policy</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span class="copyright-year">2026</span> SushiVibes. All rights reserved.
+            </p>
+
+            <p>
+                Developed by <strong class="developer-credit">BabyBee</strong>
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="footer.js" defer></script>
+</body>
+
+</html>

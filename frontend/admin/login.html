@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | SushiVibes</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="../config.js" defer></script>
+    <script src="login.js" defer></script>
+
+</head>
+
+<body class="login-body">
+
+    <header class="admin-header">
+
+        <a href="../index.html" class="admin-logo">
+            SUSHI<span>VIBES.</span>
+        </a>
+
+        <span class="portal-label">
+            MANAGEMENT PORTAL
+        </span>
+
+    </header>
+
+
+    <main class="login-container">
+
+        <!-- Branding Section -->
+
+        <section class="login-brand">
+
+            <span class="eyebrow">
+                THE ART OF JAPANESE DINING
+            </span>
+
+            <h1>
+                Exceptional dining.
+                <em>Seamless management.</em>
+            </h1>
+
+            <p>
+                Manage reservations, elevate hospitality
+                and create unforgettable dining experiences.
+            </p>
+
+            <div class="gold-line"></div>
+
+            <span class="staff-label">
+                EXCLUSIVELY FOR AUTHORIZED STAFF
+            </span>
+
+        </section>
+
+
+        <!-- Login Section -->
+
+        <section class="login-card">
+
+            <div class="security-icon">
+                &#128274;
+            </div>
+
+            <span class="eyebrow">
+                ADMINISTRATOR ACCESS
+            </span>
+
+            <h2>Welcome back.</h2>
+
+            <p class="login-description">
+                Sign in to your admin account.
+            </p>
+
+
+            <form id="adminLoginForm">
+
+                <div class="form-group">
+
+                    <label for="username">
+                        USERNAME
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        maxlength="30"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        PASSWORD
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="loginMessage"
+                    class="login-message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                >
+                    Sign In &rarr;
+                </button>
+
+            </form>
+
+
+            <div class="login-footer">
+
+                <span>Secure administrator access</span>
+
+                <a href="../index.html">
+                    &larr; Back to restaurant
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="admin-footer">
+
+        <p>
+            &copy; 2026 SushiVibes.
+            Restaurant Management System.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

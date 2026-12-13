@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | SushiVibes</title>
+
+    <link rel="stylesheet" href="admin.css">
+    
+    <script src="../config.js" defer></script>
+    <script src="settings.js" defer></script>
+
+</head>
+
+<body class="dashboard-body">
+
+    <div id="pageStatus" class="dashboard-loading">
+        Verifying administrator session...
+    </div>
+
+    <div id="pageContent" hidden>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="admin-logo">
+                SUSHI<span>VIBES.</span>
+            </a>
+
+            <p class="sidebar-caption">
+                MANAGEMENT PORTAL
+            </p>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    ◈ Overview
+                </a>
+
+                <a href="reservations.html" class="nav-item">
+                    ▦ Reservations
+                </a>
+
+                <a href="tables.html" class="nav-item">
+                    ▤ Tables
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    ◫ Analytics
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    ◎ Customers
+                </a>
+
+                <a href="reports.html" class="nav-item">
+                    ▧ Reports
+                </a>
+
+                <a href="settings.html"
+                   class="nav-item active">
+                    ⚙ Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="nav-item">
+                    ↗ View Restaurant
+                </a>
+
+                <button id="logoutButton"
+                        class="logout-button">
+                    ↪ Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <div>
+
+                    <p class="eyebrow">
+                        SUSHIVIBES WORKSPACE
+                    </p>
+
+                    <h2>Restaurant Settings</h2>
+
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+
+                        <strong id="adminUsername">
+                            Administrator
+                        </strong>
+
+                        <p>Restaurant Admin</p>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME BANNER -->
+
+            <section class="welcome-banner">
+
+                <div>
+
+                    <p class="eyebrow">
+                        RESTAURANT CONFIGURATION
+                    </p>
+
+                    <h1>Settings &amp; Preferences.</h1>
+
+                    <p>
+                        Manage your restaurant information,
+                        operating hours and reservation policies.
+                    </p>
+
+                </div>
+
+                <div class="welcome-symbol">設定</div>
+
+            </section>
+
+
+            <div class="settings-notice">
+
+                Settings are saved to MongoDB Atlas.
+
+                Saved reservation policies apply to new bookings and the floor plan when refreshed.
+
+            </div>
+
+
+            <form id="settingsForm">
+
+                <!-- RESTAURANT INFORMATION -->
+
+                <section class="dashboard-panel">
+
+                    <p class="eyebrow">
+                        GENERAL INFORMATION
+                    </p>
+
+                    <h2>Restaurant Profile</h2>
+
+                    <p class="settings-description">
+                        Manage your restaurant identity
+                        and contact information.
+                    </p>
+
+                    <div class="settings-grid">
+
+                        <div class="settings-field">
+
+                            <label for="restaurantName">
+                                Restaurant Name
+                            </label>
+
+                            <input type="text"
+                                   id="restaurantName"
+                                   maxlength="80"
+                                   required>
+
+                        </div>
+
+                        <div class="settings-field">
+
+                            <label for="contactEmail">
+                                Contact Email
+                            </label>
+
+                            <input type="email"
+                                   id="contactEmail"
+                                   maxlength="100"
+                                   required>
+
+                        </div>
+
+                        <div class="settings-field">
+
+                            <label for="contactPhone">
+                                Contact Phone
+                            </label>
+
+                            <input type="tel"
+                                   id="contactPhone"
+                                   maxlength="10"
+                                   pattern="[0-9]{10}"
+                                   inputmode="numeric"
+                                   required>
+
+                        </div>
+
+                        <div class="settings-field settings-full">
+
+                            <label for="address">
+                                Restaurant Address
+                            </label>
+
+                            <textarea id="address"
+                                      rows="3"
+                                      maxlength="250"
+                                      required></textarea>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- OPERATING HOURS -->
+
+                <section class="dashboard-panel">
+
+                    <p class="eyebrow">
+                        RESTAURANT SCHEDULE
+                    </p>
+
+                    <h2>Operating Hours</h2>
+
+                    <p class="settings-description">
+                        Configure lunch and dinner service.
+                        All times are in IST.
+                    </p>
+
+                    <div class="settings-service-label">
+                        LUNCH SERVICE
+                    </div>
+
+                    <div class="settings-grid">
+
+                        <div class="settings-field">
+
+                            <label for="lunchOpening">
+                                Opening Time
+                            </label>
+
+                            <input type="time"
+                                   id="lunchOpening"
+                                   required>
+
+                        </div>
+
+                        <div class="settings-field">
+
+                            <label for="lunchClosing">
+                                Closing Time
+                            </label>
+
+                            <input type="time"
+                                   id="lunchClosing"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="settings-service-label">
+                        DINNER SERVICE
+                    </div>
+
+                    <div class="settings-grid">
+
+                        <div class="settings-field">
+
+                            <label for="dinnerOpening">
+                                Opening Time
+                            </label>
+
+                            <input type="time"
+                                   id="dinnerOpening"
+                                   required>
+
+                        </div>
+
+                        <div class="settings-field">
+
+                            <label for="dinnerClosing">
+                                Closing Time
+                            </label>
+
+                            <input type="time"
+                                   id="dinnerClosing"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RESERVATION POLICIES -->
+
+                <section class="dashboard-panel">
+
+                    <p class="eyebrow">
+                        BOOKING CONFIGURATION
+                    </p>
+
+                    <h2>Reservation Policies</h2>
+
+                    <p class="settings-description">
+                        Define reservation limits and
+                        dining preferences.
+                    </p>
+
+                    <div class="settings-grid">
+
+                        <div class="settings-field">
+
+                            <label for="maximumGuests">
+                                Maximum Guests
+                            </label>
+
+                            <select id="maximumGuests">
+
+                                <option value="1">1 Guest</option>
+                                <option value="2">2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5 Guests</option>
+                                <option value="6">6 Guests</option>
+                                <option value="7">7 Guests</option>
+                                <option value="8">8 Guests</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="settings-field">
+
+                            <label for="diningDuration">
+                                Dining Duration
+                            </label>
+
+                            <select id="diningDuration">
+
+                                <option value="30">
+                                    30 Minutes
+                                </option>
+
+                                <option value="60">
+                                    60 Minutes
+                                </option>
+
+                                <option value="90">
+                                    90 Minutes
+                                </option>
+
+                                <option value="120">
+                                    120 Minutes
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="settings-field">
+
+                            <label for="bookingInterval">
+                                Booking Interval
+                            </label>
+
+                            <select id="bookingInterval">
+
+                                <option value="15">
+                                    15 Minutes
+                                </option>
+
+                                <option value="30">
+                                    30 Minutes
+                                </option>
+
+                                <option value="60">
+                                    60 Minutes
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="settings-field">
+
+                            <label for="advanceBookingDays">
+                                Advance Booking Days
+                            </label>
+
+                            <input type="number"
+                                   id="advanceBookingDays"
+                                   min="1"
+                                   max="365"
+                                   step="1"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ONLINE RESERVATIONS TOGGLE -->
+
+                    <div class="settings-toggle-row">
+
+                        <div>
+
+                            <h3>Online Reservations</h3>
+
+                            <p>
+                                Allow customers to submit
+                                online reservation requests.
+                            </p>
+
+                        </div>
+
+                        <label class="settings-switch">
+
+                            <input type="checkbox"
+                                   id="onlineReservations"
+                                   aria-label="Enable online reservations">
+
+                            <span class="settings-slider"></span>
+
+                        </label>
+
+                    </div>
+
+                    <p id="reservationState"
+                       class="settings-state">
+                    </p>
+
+                </section>
+
+
+                <!-- BOOKING SLOT PREVIEW -->
+
+                <section class="dashboard-panel">
+
+                    <p class="eyebrow">
+                        DYNAMIC SCHEDULING
+                    </p>
+
+                    <h2>Booking Time Slots</h2>
+
+                    <p class="settings-description">
+
+                        Preview generated booking slots
+                        using the current form values.
+
+                        These are scheduling slots,
+                        not guaranteed table availability.
+
+                    </p>
+
+                    <div id="slotPreview"
+                         class="settings-slots">
+                    </div>
+
+                    <p id="slotCount"
+                       class="settings-description">
+                    </p>
+
+                </section>
+
+
+                <!-- SAVE ACTIONS -->
+
+                <section class="dashboard-panel">
+
+                    <h2>Save Configuration</h2>
+
+                    <p id="lastUpdated"
+                       class="settings-description">
+                    </p>
+
+                    <div class="settings-actions">
+
+                        <button type="submit"
+                                id="saveButton"
+                                class="report-primary">
+
+                            Save Restaurant Settings
+
+                        </button>
+
+                        <button type="button"
+                                id="discardButton"
+                                class="report-secondary">
+
+                            Discard Changes
+
+                        </button>
+
+                    </div>
+
+                    <p id="settingsMessage"
+                       class="report-message"
+                       role="status">
+                    </p>
+
+                </section>
+
+            </form>
+
+
+            <!-- ACCOUNT SECURITY -->
+
+            <section class="dashboard-panel">
+
+                <p class="eyebrow">
+                    ACCOUNT MANAGEMENT
+                </p>
+
+                <h2>Account &amp; Security</h2>
+
+                <p class="settings-description">
+                    Manage your administrator credentials.
+                </p>
+
+                <div class="settings-account">
+
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+
+                        <strong id="accountUsername">
+                            Administrator
+                        </strong>
+
+                        <p id="accountEmail"></p>
+
+                        <p>Role: Restaurant Administrator</p>
+
+                    </div>
+
+                </div>
+
+                <p id="passwordLastChanged" class="settings-description"></p>
+                <form id="passwordForm" class="security-form">
+                    <h3>Change Password</h3>
+                    <p class="settings-description">Save any unsaved restaurant settings before changing your password.</p>
+                    <div class="settings-field">
+                        <label for="currentPassword">Current Password</label>
+                        <div class="security-input">
+                            <input id="currentPassword" type="password" autocomplete="current-password" required>
+                            <button type="button" class="security-toggle" data-password="currentPassword" aria-label="Show current password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <div class="settings-field">
+                        <label for="newPassword">New Password</label>
+                        <div class="security-input">
+                            <input id="newPassword" type="password" autocomplete="new-password" required>
+                            <button type="button" class="security-toggle" data-password="newPassword" aria-label="Show new password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <div class="security-strength">
+                        <p id="passwordStrength" role="status">Password requirements: 0 of 5 met</p>
+                        <progress id="passwordMeter" max="5" value="0" aria-label="Password requirements met"></progress>
+                        <ul id="passwordRules">
+                            <li>At least 12 characters</li><li>Uppercase letter</li><li>Lowercase letter</li><li>Number</li><li>Special character</li>
+                        </ul>
+                        <small>Maximum 72 UTF-8 bytes. Use a unique password.</small>
+                    </div>
+                    <div class="settings-field">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <div class="security-input">
+                            <input id="confirmPassword" type="password" autocomplete="new-password" required>
+                            <button type="button" class="security-toggle" data-password="confirmPassword" aria-label="Show confirm new password" aria-pressed="false">Show</button>
+                        </div>
+                    </div>
+                    <p class="settings-description">Changing your password signs out all existing sessions.</p>
+                    <button type="submit" id="passwordSaveButton" class="report-primary">Update Password</button>
+                    <p id="passwordMessage" class="report-message" role="status"></p>
+                </form>
+
+            </section>
+
+            <footer class="dashboard-footer">
+
+                © 2026 SushiVibes.
+                Restaurant Management System.
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

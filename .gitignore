@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database backups
+backups/
+*.backup
+*.dump
+
+# Logs
+*.log
+npm-debug.log*
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+
+# Editor configuration
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/

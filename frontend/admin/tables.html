@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Table Management | SushiVibes</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <script src="../config.js" defer></script>
+    <script src="tables.js" defer></script>
+
+</head>
+
+<body class="dashboard-body">
+
+    <div id="pageStatus" class="dashboard-loading">
+        Verifying administrator session...
+    </div>
+
+    <div id="pageContent" hidden>
+
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="admin-logo">
+                SUSHI<span>VIBES.</span>
+            </a>
+
+            <p class="sidebar-caption">
+                MANAGEMENT PORTAL
+            </p>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    ◈ Overview
+                </a>
+
+                <a href="reservations.html" class="nav-item">
+                    ▦ Reservations
+                </a>
+
+                <a href="tables.html" class="nav-item active">
+                    ▤ Tables
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    ◫ Analytics
+                </a>
+                <a href="customers.html" class="nav-item">
+                    ◎ Customers
+                </a>
+
+                <a href="reports.html" class="nav-item">
+                    ▧ Reports
+                </a>
+
+                <a href="settings.html" class="nav-item">
+                    ⚙ Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="nav-item">
+                    ↗ View Restaurant
+                </a>
+
+                <button id="logoutButton" class="logout-button">
+                    ↪ Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <div>
+
+                    <p class="eyebrow">
+                        SUSHIVIBES WORKSPACE
+                    </p>
+
+                    <h2>Table Management</h2>
+
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+
+                        <strong id="adminUsername">
+                            Administrator
+                        </strong>
+
+                        <p>Restaurant Admin</p>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <section class="welcome-banner">
+
+                <div>
+
+                    <p class="eyebrow">
+                        SMART SEATING SYSTEM
+                    </p>
+
+                    <h1>Table Management.</h1>
+
+                    <p>
+                        Monitor table availability and
+                        optimize restaurant seating.
+                    </p>
+
+                </div>
+
+                <div class="welcome-symbol">席</div>
+
+            </section>
+
+
+            <!-- KPI CARDS -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">Total Tables</div>
+                    <h2 id="totalTables">—</h2>
+                    <p>Restaurant tables</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">Total Seats</div>
+                    <h2 id="totalSeats">—</h2>
+                    <p>Maximum seating capacity</p>
+                </article>
+
+                <article class="stat-card confirmed-card">
+                    <div class="stat-top">Available Tables</div>
+                    <h2 id="availableTables">—</h2>
+                    <p>Ready for reservations</p>
+                </article>
+
+                <article class="stat-card pending-card">
+                    <div class="stat-top">Booked Tables</div>
+                    <h2 id="bookedTables">—</h2>
+                    <p>Reserved during selected period</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">Available Seats</div>
+                    <h2 id="availableSeats">—</h2>
+                    <p>Seats at available tables</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">Inactive Tables</div>
+                    <h2 id="inactiveTables">—</h2>
+                    <p>Unavailable for allocation</p>
+                </article>
+
+            </section>
+
+
+            <!-- FLOOR PLAN -->
+
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            RESTAURANT FLOOR PLAN
+                        </p>
+
+                        <h2>Table Availability</h2>
+
+                    </div>
+
+                    <button id="refreshButton"
+                            class="refresh-button">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="table-controls">
+
+                    <div>
+
+                        <label for="bookingDate">
+                            Reservation Date
+                        </label>
+
+                        <input type="date" id="bookingDate">
+
+                    </div>
+
+                    <div>
+
+                        <label for="bookingTime">
+                            Dining Time (IST)
+                        </label>
+
+                        <select id="bookingTime">
+                             <option value="">
+                                Loading booking times...
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <button id="checkAvailability"
+                            class="refresh-button">
+                        Check Availability
+                    </button>
+
+                </div>
+ <!-- DYNAMIC RESTAURANT BOOKING INFORMATION -->
+
+                <div class="table-policy-grid">
+
+                    <article class="table-policy-card">
+
+                        <span>Dining Duration</span>
+
+                        <strong id="currentDiningDuration">
+                            —
+                        </strong>
+
+                        <small>Current restaurant policy</small>
+
+                    </article>
+
+                    <article class="table-policy-card">
+
+                        <span>Booking Interval</span>
+
+                        <strong id="currentBookingInterval">
+                            —
+                        </strong>
+
+                        <small>Time between booking slots</small>
+
+                    </article>
+
+                    <article class="table-policy-card">
+
+                        <span>Selected Dining Period</span>
+
+                        <strong id="selectedDiningPeriod">
+                            —
+                        </strong>
+
+                        <small>Indian Standard Time</small>
+
+                    </article>
+
+                    <article class="table-policy-card">
+
+                        <span>Online Reservations</span>
+
+                        <strong id="onlineBookingStatus">
+                            —
+                        </strong>
+
+                        <small>Current booking status</small>
+
+                    </article>
+
+                </div>
+
+                <p id="tableMessage"
+                   class="reservation-message"
+                   role="status"></p>
+
+
+                <div class="floor-plan">
+
+                    <div class="kitchen-area">
+                        SUSHI BAR & KITCHEN
+                    </div>
+
+                    <div id="floorPlanContent"></div>
+
+                    <div class="entrance-area">
+                        ↑ RESTAURANT ENTRANCE
+                    </div>
+
+                </div>
+
+
+                <div class="table-legend">
+
+                    <span>
+                        <i class="legend-dot available"></i>
+                        Available
+                    </span>
+
+                    <span>
+                        <i class="legend-dot booked"></i>
+                        Booked
+                    </span>
+
+                    <span>
+                        <i class="legend-dot inactive"></i>
+                        Inactive
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+                © 2026 SushiVibes.
+                Restaurant Management System.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- TABLE DETAILS -->
+
+    <dialog id="tableModal" class="details-modal"
+            aria-labelledby="tableModalTitle">
+
+        <div class="modal-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    SEATING INFORMATION
+                </p>
+
+                <h2 id="tableModalTitle">Table Details</h2>
+
+            </div>
+
+            <button id="closeModal"
+                    class="close-modal"
+                    aria-label="Close table details">
+                ×
+            </button>
+
+        </div>
+
+        <div id="tableDetails"></div>
+
+        <button id="closeDetails"
+                class="login-button">
+            Close Details
+        </button>
+
+    </dialog>
+
+</body>
+</html>

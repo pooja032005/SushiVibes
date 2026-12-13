@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SushiVibes</title>
+
+    <link rel="stylesheet" href="admin.css">
+    
+    <script src="../config.js" defer></script>
+    <script src="dashboard.js" defer></script>
+</head>
+
+<body class="dashboard-body">
+
+    <div id="dashboardStatus" class="dashboard-loading">
+        Verifying your session...
+    </div>
+
+    <div id="dashboardContent" hidden>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="admin-logo">
+                SUSHI<span>VIBES.</span>
+            </a>
+
+            <p class="sidebar-caption">
+                MANAGEMENT PORTAL
+            </p>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item active">
+                    <span>◈</span> Overview
+                </a>
+
+                <a href="reservations.html" class="nav-item">
+                    <span>▦</span> Reservations
+                </a>
+                <a href="tables.html" class="nav-item">
+                    ▤ Tables
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    ◫ Analytics
+                </a>
+
+                <a href="customers.html" class="nav-item">
+                    ◎ Customers
+                </a>
+
+                <a href="reports.html" class="nav-item">
+                    ▧ Reports
+                </a>
+                <a href="settings.html" class="nav-item">
+                    ⚙ Settings
+                </a>
+                   </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="nav-item">
+                    ↗ View Restaurant
+                </a>
+
+                <button id="logoutButton" class="logout-button">
+                    ↪ Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+
+        <main class="dashboard-main">
+
+            <!-- TOPBAR -->
+
+            <header class="dashboard-topbar">
+
+                <div>
+                    <p class="eyebrow">SUSHIVIBES WORKSPACE</p>
+                    <h2>Dashboard Overview</h2>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <strong id="adminUsername">
+                            Administrator
+                        </strong>
+
+                        <p>Restaurant Admin</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME BANNER -->
+
+            <section class="welcome-banner">
+
+                <div>
+
+                    <p class="eyebrow">
+                        RESTAURANT MANAGEMENT
+                    </p>
+
+                    <h1 id="welcomeAdmin">
+                        Welcome back, Admin.
+                    </h1>
+
+                    <p>
+                        Manage your reservations and deliver
+                        exceptional dining experiences.
+                    </p>
+
+                    <span id="currentDate"
+                          class="dashboard-date"></span>
+
+                </div>
+
+                <div class="welcome-symbol">寿司</div>
+
+            </section>
+
+
+            <!-- KPI CARDS -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Reservations</span>
+                        <span class="stat-icon">▦</span>
+                    </div>
+
+                    <h2 id="totalReservations">—</h2>
+
+                    <p>All reservation requests</p>
+
+                </article>
+
+
+                <article class="stat-card pending-card">
+
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <span class="stat-icon">◷</span>
+                    </div>
+
+                    <h2 id="pendingReservations">—</h2>
+
+                    <p>Awaiting approval</p>
+
+                </article>
+
+
+                <article class="stat-card confirmed-card">
+
+                    <div class="stat-top">
+                        <span>Confirmed</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+
+                    <h2 id="confirmedReservations">—</h2>
+
+                    <p>Approved reservations</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Guests</span>
+                        <span class="stat-icon">◎</span>
+                    </div>
+
+                    <h2 id="totalGuests">—</h2>
+
+                    <p>Pending and confirmed guests</p>
+
+                </article>
+
+
+                <article class="stat-card rejected-card">
+
+                    <div class="stat-top">
+                        <span>Rejected</span>
+                        <span class="stat-icon">×</span>
+                    </div>
+
+                    <h2 id="rejectedReservations">—</h2>
+
+                    <p>Declined requests</p>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Cancelled</span>
+                        <span class="stat-icon">⊘</span>
+                    </div>
+
+                    <h2 id="cancelledReservations">—</h2>
+
+                    <p>Cancelled reservations</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- RESERVATION STATUS OVERVIEW -->
+
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">PERFORMANCE</p>
+                        <h2>Reservation Overview</h2>
+                    </div>
+
+                </div>
+
+                <div id="statusOverview"></div>
+
+            </section>
+
+
+            <!-- RECENT RESERVATIONS -->
+
+            <section class="dashboard-panel"
+                     id="recentReservations">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            CUSTOMER ACTIVITY
+                        </p>
+
+                        <h2>Recent Reservations</h2>
+
+                        <p class="panel-description">
+                            Latest reservation requests
+                        </p>
+
+                    </div>
+
+                    <button id="refreshButton"
+                            class="refresh-button">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <p id="dataMessage" role="status"></p>
+
+                <div class="table-wrapper">
+
+                    <table class="reservation-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Customer</th>
+                                <th>Guests</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="reservationTableBody">
+
+                            <tr>
+                                <td colspan="5">
+                                    Loading reservations...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <footer class="dashboard-footer">
+
+                © 2026 SushiVibes.
+                Restaurant Management System.
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

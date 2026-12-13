@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customers | SushiVibes</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="vendor/chart.umd.js" defer></script>
+    <script src="../config.js" defer></script>
+    <script src="customers.js" defer></script>
+</head>
+
+<body class="dashboard-body">
+
+    <div id="pageStatus" class="dashboard-loading">
+        Verifying administrator session...
+    </div>
+
+    <div id="pageContent" hidden>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="admin-logo">
+                SUSHI<span>VIBES.</span>
+            </a>
+
+            <p class="sidebar-caption">
+                MANAGEMENT PORTAL
+            </p>
+
+            <div class="sidebar-divider"></div>
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    ◈ Overview
+                </a>
+
+                <a href="reservations.html" class="nav-item">
+                    ▦ Reservations
+                </a>
+
+                <a href="tables.html" class="nav-item">
+                    ▤ Tables
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    ◫ Analytics
+                </a>
+
+                <a href="customers.html" class="nav-item active">
+                    ◎ Customers
+                </a>
+
+                <a href="reports.html" class="nav-item">
+                    ▧ Reports
+                </a>
+
+                <a href="settings.html" class="nav-item">
+                    ⚙ Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="nav-item">
+                    ↗ View Restaurant
+                </a>
+
+                <button id="logoutButton" class="logout-button">
+                    ↪ Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <div>
+                    <p class="eyebrow">SUSHIVIBES WORKSPACE</p>
+                    <h2>Customer Management</h2>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <strong id="adminUsername">
+                            Administrator
+                        </strong>
+
+                        <p>Restaurant Admin</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- WELCOME BANNER -->
+
+            <section class="welcome-banner">
+
+                <div>
+
+                    <p class="eyebrow">
+                        CUSTOMER RELATIONSHIP MANAGEMENT
+                    </p>
+
+                    <h1>Our Customers.</h1>
+
+                    <p>
+                        Understand your guests.
+                        Build lasting relationships.
+                    </p>
+
+                </div>
+
+                <div class="welcome-symbol">顧客</div>
+
+            </section>
+
+            <!-- KPI CARDS -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">Total Customers</div>
+                    <h2 id="totalCustomers">—</h2>
+                    <p>Unique customer email addresses</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">New Customers</div>
+                    <h2 id="newCustomers">—</h2>
+                    <p>One reservation request</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">Returning Customers</div>
+                    <h2 id="returningCustomers">—</h2>
+                    <p>Two or more reservation requests</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">Frequent Customers</div>
+                    <h2 id="frequentCustomers">—</h2>
+                    <p>Five or more reservation requests</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">Returning Customer Rate</div>
+                    <h2 id="returningCustomerRate">—</h2>
+                    <p>Repeat reservation percentage</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">Average Party Size</div>
+                    <h2 id="averagePartySize">—</h2>
+                    <p>Average guests per reservation</p>
+                </article>
+
+            </section>
+
+            <!-- CUSTOMER SEGMENTATION -->
+
+            <section class="crm-overview">
+
+                <article class="dashboard-panel">
+
+                    <p class="eyebrow">CUSTOMER INTELLIGENCE</p>
+
+                    <h2>Customer Segmentation</h2>
+
+                    <div class="crm-chart-container">
+
+                        <canvas id="customerChart"
+                                role="img"
+                                aria-label="Customer segmentation chart">
+                        </canvas>
+
+                    </div>
+
+                </article>
+
+                <article class="dashboard-panel">
+
+                    <p class="eyebrow">CUSTOMER ENGAGEMENT</p>
+
+                    <h2>Relationship Overview</h2>
+
+                    <div id="relationshipOverview"
+                         class="relationship-overview">
+                    </div>
+
+                    <p id="customerInsight"
+                       class="crm-insight">
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- CUSTOMER DIRECTORY -->
+
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <p class="eyebrow">GUEST DIRECTORY</p>
+
+                        <h2>Customer Directory</h2>
+
+                    </div>
+
+                    <button id="refreshButton"
+                            class="refresh-button">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div class="crm-filters">
+
+                    <input type="search"
+                           id="customerSearch"
+                           aria-label="Search customers"
+                           placeholder="Search name, email or phone...">
+
+                    <select id="segmentFilter"
+                            aria-label="Customer segment">
+
+                        <option value="All">All Segments</option>
+                        <option value="New">New Customers</option>
+                        <option value="Returning">Returning Customers</option>
+                        <option value="Frequent">Frequent Customers</option>
+
+                    </select>
+
+                    <select id="sortFilter"
+                            aria-label="Sort customers">
+
+                        <option value="recent">Recently Booked</option>
+                        <option value="name">Name A–Z</option>
+                        <option value="reservations">Most Reservations</option>
+                        <option value="cancellations">Most Cancellations</option>
+
+                    </select>
+
+                </div>
+
+                <p id="customerMessage"
+                   class="reservation-message"
+                   role="status">
+                </p>
+
+                <p id="customerCount" class="crm-result-count"></p>
+
+                <div class="table-wrapper">
+
+                    <table class="reservation-table crm-table">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Contact</th>
+                                <th>Reservations</th>
+                                <th>Confirmed</th>
+                                <th>Cancelled</th>
+                                <th>Segment</th>
+                                <th>Last Booking</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customerTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                © 2026 SushiVibes.
+                Customer Relationship Management System.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- CUSTOMER PROFILE MODAL -->
+
+    <dialog id="customerDialog"
+            class="crm-dialog"
+            aria-labelledby="profileTitle">
+
+        <div class="crm-dialog-header">
+
+            <div>
+                <p class="eyebrow">GUEST RELATIONSHIP PROFILE</p>
+                <h2 id="profileTitle">Customer Profile</h2>
+            </div>
+
+            <button id="closeProfile"
+                    class="crm-close"
+                    aria-label="Close customer profile">
+                ×
+            </button>
+
+        </div>
+
+        <div id="profileContent"></div>
+
+        <button id="closeProfileBottom"
+                class="login-button">
+            Close Profile
+        </button>
+
+    </dialog>
+
+</body>
+
+</html>
