@@ -1,8 +1,14 @@
 const mongoose = require("mongoose");
 const dns = require("node:dns");
 
-// Configure Google DNS
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
+if (process.env.NODE_ENV !== "production") {
+
+    dns.setServers([
+        "8.8.8.8",
+        "8.8.4.4"
+    ]);
+
+}
 
 const connectDB = async () => {
 
@@ -10,21 +16,41 @@ const connectDB = async () => {
 
         const mongoURI = process.env.MONGO_URI;
 
+        const databaseName =
+            process.env.MONGO_DB_NAME;
+
         if (!mongoURI) {
-            throw new Error("MONGO_URI is missing");
+
+            throw new Error(
+                "MONGO_URI is missing."
+            );
+
         }
 
-        console.log("Connecting to MongoDB Atlas...");
+        if (!databaseName) {
+
+            throw new Error(
+                "MONGO_DB_NAME is missing."
+            );
+
+        }
+
+        console.log(
+            "Connecting to MongoDB Atlas..."
+        );
 
         const connection = await mongoose.connect(
             mongoURI,
             {
-                dbName: "sushivibes",
+                dbName: databaseName,
+
                 serverSelectionTimeoutMS: 30000
             }
         );
 
-        console.log("MongoDB connected successfully!");
+        console.log(
+            "MongoDB connected successfully!"
+        );
 
         console.log(
             `Database: ${connection.connection.name}`
@@ -33,8 +59,8 @@ const connectDB = async () => {
     } catch (error) {
 
         console.error(
-            "MongoDB Connection Error:",
-            error.message
+            "MongoDB connection failed:",
+            error.name
         );
 
         process.exit(1);
