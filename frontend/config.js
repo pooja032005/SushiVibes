@@ -1,6 +1,3 @@
-// ==========================================
-// SUSHIVIBES CENTRAL API CONFIGURATION
-// ==========================================
 
 (function () {
 
@@ -19,20 +16,12 @@
     const LOCAL_API_URL =
         "http://localhost:5000/api";
 
-    // Configure this during Phase 12 deployment.
-    const PRODUCTION_API_URL = "";
+    const PRODUCTION_API_URL =
+        "https://sushivibes-backend.onrender.com/api";
 
     const API_URL = isLocal
         ? LOCAL_API_URL
         : PRODUCTION_API_URL;
-
-    if (!API_URL) {
-
-        throw new Error(
-            "Production API URL has not been configured."
-        );
-
-    }
 
     window.SUSHI_CONFIG = Object.freeze({
 
